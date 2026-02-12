@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speak - 30 Day English Mastery</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23A2D2FF'/%3E%3Cpath d='M35 40v20h10l15 15V25L45 40H35z' fill='%23023047'/%3E%3Cpath d='M70 35a20 20 0 0 1 0 30M78 25a35 35 0 0 1 0 50' fill='none' stroke='%23023047' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <!-- Desktop Header -->
+    <header class="top-nav lg-only">
+        <div class="logo" onclick="app.setView('home')">
+            <div class="logo-box"><i class="fa-solid fa-volume-high"></i></div>
+            <span>SPEAK.</span>
+        </div>
+        <nav>
+            <button onclick="app.setView('home')" id="nav-home">Home</button>
+            <button onclick="app.setView('course')" id="nav-course">Course</button>
+            <button onclick="app.setView('progress')" id="nav-progress">Progress</button>
+            <button class="theme-toggle" onclick="app.toggleTheme()"><i class="fa-solid fa-moon"></i></button>
+        </nav>
+    </header>
+
+    <!-- Mobile Header -->
+    <header class="mobile-header sm-only">
+        <div class="logo">
+            <div class="logo-box"><i class="fa-solid fa-volume-high"></i></div>
+            <span>SPEAK.</span>
+        </div>
+        <button class="theme-toggle" onclick="app.toggleTheme()"><i class="fa-solid fa-moon"></i></button>
+    </header>
+
+    <div class="layout-wrapper">
+        <!-- Course Sidebar -->
+        <aside class="course-sidebar" id="course-sidebar">
+            <div class="sidebar-header">
+                <h3>30 Day Roadmap</h3>
+                <button class="sm-only close-sidebar" onclick="app.toggleSidebar(false)">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="sidebar-content" id="sidebar-content">
+                <!-- Days 1-30 injected here -->
+            </div>
+        </aside>
+
+        <!-- Main Content View -->
+        <main class="main-view" id="main-content">
+            <!-- Dynamically rendered views -->
+        </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-nav sm-only">
+        <button onclick="app.setView('home')" class="nav-btn" data-view="home">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </button>
+        <button onclick="app.setView('course')" class="nav-btn" data-view="course">
+            <i class="fa-solid fa-book-open"></i>
+            <span>Course</span>
+        </button>
+        <button onclick="app.setView('progress')" class="nav-btn" data-view="progress">
+            <i class="fa-solid fa-chart-simple"></i>
+            <span>Stats</span>
+        </button>
+    </nav>
+
+    <!-- Mobile Sidebar Trigger FAB -->
+    <button class="sidebar-fab sm-only" id="sidebar-fab" onclick="app.toggleSidebar(true)">
+        <i class="fa-solid fa-list-ul"></i>
+    </button>
+
+    <script src="script.js"></script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
